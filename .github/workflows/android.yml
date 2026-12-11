@@ -35,6 +35,50 @@ jobs:
           test -x "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses
           "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+      - name: Download offline 3D engine and 30 GLB models
+        run: |
+          mkdir -p app/src/main/assets/vendor app/src/main/assets/models
+          curl -fL --retry 3 https://unpkg.com/babylonjs@6.49.0/babylon.js -o app/src/main/assets/vendor/babylon.js
+          curl -fL --retry 3 https://unpkg.com/babylonjs-loaders@6.49.0/babylonjs.loaders.min.js -o app/src/main/assets/vendor/babylonjs.loaders.min.js
+          while IFS='|' read -r folder; do
+            [ -z "$folder" ] && continue
+            url="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/$folder/glTF-Binary/$folder.glb"
+            echo "Downloading $folder"
+            curl -fL --retry 3 --retry-all-errors "$url" -o "app/src/main/assets/models/$folder.glb"
+            test -s "app/src/main/assets/models/$folder.glb"
+          done <<'MODELS'
+ABeautifulGame
+Avocado
+BarramundiFish
+BoomBox
+CarbonFibre
+ChairDamaskPurplegold
+ClearcoatWicker
+DiffuseTransmissionPlant
+DiffuseTransmissionTeacup
+Fox
+GlamVelvetSofa
+GlassVaseFlowers
+IridescenceAbalone
+IridescenceLamp
+IridescentDishWithOlives
+Lantern
+LightsPunctualLamp
+MaterialsVariantsShoe
+MetalRoughSpheres
+MosquitoInAmber
+RiggedFigure
+RiggedSimple
+ScatterAnemone
+ScatterPlant
+SheenChair
+SheenWoodLeatherSofa
+SpecularSilkPouf
+ToyCar
+TrafficCone
+WaterBottle
+MODELS
+          test "$(find app/src/main/assets/models -name '*.glb' | wc -l)" -eq 30
       - name: Build APK
         run: gradle --no-daemon clean assembleDebug
       - name: Upload APK
