@@ -16,7 +16,7 @@ jobs:
   build:
     name: Build debug APK
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -47,37 +47,37 @@ jobs:
             curl -fL --retry 3 --retry-all-errors "$url" -o "app/src/main/assets/models/$folder.glb"
             test -s "app/src/main/assets/models/$folder.glb"
           done <<'MODELS'
-ABeautifulGame
-Avocado
-BarramundiFish
-BoomBox
-CarbonFibre
-ChairDamaskPurplegold
-ClearcoatWicker
-DiffuseTransmissionPlant
-DiffuseTransmissionTeacup
-Fox
-GlamVelvetSofa
-GlassVaseFlowers
-IridescenceAbalone
-IridescenceLamp
-IridescentDishWithOlives
-Lantern
-LightsPunctualLamp
-MaterialsVariantsShoe
-MetalRoughSpheres
-MosquitoInAmber
-RiggedFigure
-RiggedSimple
-ScatterAnemone
-ScatterPlant
-SheenChair
-SheenWoodLeatherSofa
-SpecularSilkPouf
-ToyCar
-TrafficCone
-WaterBottle
-MODELS
+          ABeautifulGame
+          Avocado
+          BarramundiFish
+          BoomBox
+          CarbonFibre
+          ChairDamaskPurplegold
+          ClearcoatWicker
+          DiffuseTransmissionPlant
+          DiffuseTransmissionTeacup
+          Fox
+          GlamVelvetSofa
+          GlassVaseFlowers
+          IridescenceAbalone
+          IridescenceLamp
+          IridescentDishWithOlives
+          Lantern
+          LightsPunctualLamp
+          MaterialsVariantsShoe
+          MetalRoughSpheres
+          MosquitoInAmber
+          RiggedFigure
+          RiggedSimple
+          ScatterAnemone
+          ScatterPlant
+          SheenChair
+          SheenWoodLeatherSofa
+          SpecularSilkPouf
+          ToyCar
+          TrafficCone
+          WaterBottle
+          MODELS
           test "$(find app/src/main/assets/models -name '*.glb' | wc -l)" -eq 30
       - name: Build APK
         run: gradle --no-daemon clean assembleDebug
