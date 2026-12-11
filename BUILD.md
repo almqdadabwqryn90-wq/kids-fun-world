@@ -1,1 +1,1 @@
-APK build workflow updated to install Android SDK packages directly from the runner image. See .github/workflows/android.yml.
+Version 0.7 bundles Babylon.js and 30 offline GLB models in the Android APK. Minimum Android 13 (API 33).
