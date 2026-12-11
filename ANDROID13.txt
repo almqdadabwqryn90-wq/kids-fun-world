@@ -1,0 +1,1 @@
+This release requires Android 13 (API 33) or newer. App version 0.6.
