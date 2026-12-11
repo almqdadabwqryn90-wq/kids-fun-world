@@ -31,6 +31,7 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setAllowFileAccess(true);
+        settings.setAllowFileAccessFromFileURLs(true);
         settings.setAllowContentAccess(false);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
@@ -53,7 +54,7 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (webView != null) {
             webView.evaluateJavascript(
-                "if(window.KidsGame){KidsGame.goHome();}else{true;}", null
+                "if(window.KidsModels && KidsModels.isOpen()){KidsModels.close();}else if(window.KidsGame){KidsGame.goHome();}else{true;}", null
             );
         } else {
             super.onBackPressed();
