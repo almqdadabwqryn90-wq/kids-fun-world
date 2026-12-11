@@ -1,6 +1,12 @@
-# Kids Fun World v0.5
+# Kids Fun World v0.6
 
 Offline-first Android mini-game collection wrapped in a native Android WebView.
+
+## Android compatibility
+- Minimum Android version: Android 13 (API 33).
+- Target Android SDK: API 35.
+- Application ID: `com.kidsfunworld`.
+- Version: `0.6` (versionCode 6).
 
 ## Included
 - Arabic RTL game hub, landscape fullscreen app.
@@ -10,7 +16,7 @@ Offline-first Android mini-game collection wrapped in a native Android WebView.
 - External navigation blocked by the WebView wrapper.
 
 ## Build
-GitHub Actions builds a debug APK on pushes to main and manual workflow dispatch.
-Artifact name: app-debug.apk
+GitHub Actions builds a debug APK on pushes to `main` and manual workflow dispatch.
+Artifact name: `app-debug.apk`
 
-This version uses lightweight 2D/vector-style graphics. The planned 30 GLB models and downloaded 3D assets are not bundled yet.
+This version uses lightweight 2D graphics. The planned 30 GLB models and downloaded 3D assets are not bundled yet.
