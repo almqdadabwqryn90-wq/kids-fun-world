@@ -26,6 +26,10 @@
     <button class="game-card bubble" onclick="KidsGame.open('bubble')"><span class="game-emoji">🫧</span><b>فقاعات المرح</b><small>فرقع أكبر عدد من الفقاعات</small></button>
     <button class="game-card pet" onclick="KidsGame.open('pet')"><span class="game-emoji">🐾</span><b>حيواني اللطيف</b><small>أطعم صديقك واعتنِ به</small></button>
   </section>
+  <section class="model-promo">
+    <div><b>🌟 اكتشف عالم 3D</b><small>30 نموذجاً ثلاثي الأبعاد يمكنك تدويرها واستكشافها</small></div>
+    <button onclick="KidsModels.open()">افتح المعرض ثلاثي الأبعاد</button>
+  </section>
   <footer>🌼 العب وتعلّم واستمتع كل يوم! <span id="bestLabel"></span></footer>
 </main>
 <section id="gameScreen" class="game-screen hidden">
@@ -36,7 +40,22 @@
   </div>
   <div class="game-foot"><span id="hint">المس الشاشة للعب</span><button id="actionBtn" class="action-btn" onclick="KidsGame.action()">ابدأ</button></div>
 </section>
-<div id="toast" class="toast"></div>
+<section id="modelsScreen" class="models-screen hidden">
+    <div class="models-head">
+      <button onclick="KidsModels.close()">⌂ الرئيسية</button>
+      <div><b>معرض النماذج ثلاثية الأبعاد</b><small>المس واسحب لتدوير النموذج، وقرّب بإصبعين للتكبير</small></div>
+      <select id="modelSelect" aria-label="اختر نموذجاً"></select>
+    </div>
+    <div class="model-stage"><canvas id="modelCanvas"></canvas><div id="modelLoading">جارٍ تحميل النموذج...</div></div>
+    <div class="models-controls">
+      <button id="modelPrev">السابق</button><span id="modelCounter">1 / 30</span><button id="modelNext">التالي</button>
+    </div>
+    <div id="modelName" class="model-name"></div>
+  </section>
+  <div id="toast" class="toast"></div>
 <script src="game.js"></script>
+<script src="vendor/babylon.js"></script>
+<script src="vendor/babylonjs.loaders.min.js"></script>
+<script src="models.js"></script>
 </body>
 </html>
