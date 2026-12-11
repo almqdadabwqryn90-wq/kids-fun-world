@@ -1,1 +1,0 @@
-Version 0.7 bundles Babylon.js and 30 offline GLB models in the Android APK. Minimum Android 13 (API 33).
