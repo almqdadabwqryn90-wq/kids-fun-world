@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#72d9c1">
+<title>Kids Fun World</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky"></div><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">🌈</span><div><b>عالم المرح</b><small>KIDS FUN WORLD</small></div></div>
+  <div class="wallet">⭐ <span id="coins">0</span></div>
+</header>
+<main id="home" class="home">
+  <section class="welcome">
+    <div><p class="eyebrow">مرحباً يا بطل!</p><h1>مستعد للعب؟</h1><p class="sub">اختر لعبتك المفضلة وابدأ المغامرة</p></div>
+    <div class="mascot">🐻</div>
+  </section>
+  <section class="games" aria-label="الألعاب">
+    <button class="game-card fruit" onclick="KidsGame.open('fruit')"><span class="game-emoji">🍉</span><b>قاطع الفواكه</b><small>اقطع الفواكه واجمع النقاط</small></button>
+    <button class="game-card dash" onclick="KidsGame.open('dash')"><span class="game-emoji">🏃</span><b>عدّاء الحديقة</b><small>تفادَ العوائق واجمع النجوم</small></button>
+    <button class="game-card memory" onclick="KidsGame.open('memory')"><span class="game-emoji">🧠</span><b>ذاكرة الحيوانات</b><small>اعثر على الصور المتشابهة</small></button>
+    <button class="game-card puzzle" onclick="KidsGame.open('puzzle')"><span class="game-emoji">🧩</span><b>لغز الأشكال</b><small>اختر الشكل الصحيح</small></button>
+    <button class="game-card bubble" onclick="KidsGame.open('bubble')"><span class="game-emoji">🫧</span><b>فقاعات المرح</b><small>فرقع أكبر عدد من الفقاعات</small></button>
+    <button class="game-card pet" onclick="KidsGame.open('pet')"><span class="game-emoji">🐾</span><b>حيواني اللطيف</b><small>أطعم صديقك واعتنِ به</small></button>
+  </section>
+  <footer>🌼 العب وتعلّم واستمتع كل يوم! <span id="bestLabel"></span></footer>
+</main>
+<section id="gameScreen" class="game-screen hidden">
+  <div class="game-head"><button class="back" onclick="KidsGame.goHome()">⌂ الرئيسية</button><h2 id="gameTitle">اللعبة</h2><div class="score-pill">⭐ <span id="score">0</span></div></div>
+  <div id="gameArea" class="game-area">
+    <canvas id="playCanvas"></canvas>
+    <div id="gameTools" class="game-tools"></div>
+  </div>
+  <div class="game-foot"><span id="hint">المس الشاشة للعب</span><button id="actionBtn" class="action-btn" onclick="KidsGame.action()">ابدأ</button></div>
+</section>
+<div id="toast" class="toast"></div>
+<script src="game.js"></script>
+</body>
+</html>
