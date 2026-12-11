@@ -1,22 +1,22 @@
-# Kids Fun World v0.6
+# Kids Fun World v0.7
 
 Offline-first Android mini-game collection wrapped in a native Android WebView.
 
 ## Android compatibility
 - Minimum Android version: Android 13 (API 33).
 - Target Android SDK: API 35.
-- Application ID: `com.kidsfunworld`.
-- Version: `0.6` (versionCode 6).
+- Version: 0.7 (versionCode 7).
 
 ## Included
 - Arabic RTL game hub, landscape fullscreen app.
-- Six playable mini-games: Fruit Slice, Garden Runner, Animal Memory, Shape Puzzle, Bubble Pop, and Pet Care.
+- Six playable mini-games.
+- Offline 3D gallery with 30 bundled GLB models.
+- Babylon.js 6.49.0 renderer bundled locally; no runtime internet requirement.
+- Touch orbit/zoom controls and model selector.
 - Local save data for stars, best score, and pet stats.
-- Local HTML/CSS/JavaScript assets; no remote runtime dependency.
-- External navigation blocked by the WebView wrapper.
+- Model credits and license references in MODELS-LICENSES.md.
 
 ## Build
-GitHub Actions builds a debug APK on pushes to `main` and manual workflow dispatch.
-Artifact name: `app-debug.apk`
+GitHub Actions downloads the pinned 3D runtime and the 30 GLB assets, then builds a debug APK. Artifact name: app-debug.apk.
 
-This version uses lightweight 2D graphics. The planned 30 GLB models and downloaded 3D assets are not bundled yet.
+The 3D assets are downloaded at build time and included in the APK, so the installed app can open the model gallery offline.
