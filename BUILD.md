@@ -1,0 +1,1 @@
+The Android APK is built by the workflow at .github/workflows/android.yml. Download the app-debug.apk artifact from the latest successful run.
