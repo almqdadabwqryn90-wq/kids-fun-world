@@ -12,7 +12,7 @@ function setScore(n){score=n;$("score").textContent=String(n)}
 function addCoins(n){coins=Math.max(0,coins+n);localStorage.setItem("kfw-coins",coins);$("coins").textContent=coins}
 function say(s){const t=$("toast");t.textContent=s;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1500)}
 function clearTools(){tools.innerHTML=""}
-function begin(id){cancelAnimationFrame(raf);current=id;elapsed=0;spawn=0;round=0;entities=[];lane=1;setScore(0);clearTools();$("gameTitle").textContent=names[id];$("hint").textContent="المس الشاشة للعب";$("actionBtn").textContent="إعادة اللعب";playing=true;resize();
+function begin(id){cancelAnimationFrame(raf);current=id;elapsed=0;last=0;spawn=0;round=0;entities=[];lane=1;setScore(0);clearTools();$("gameTitle").textContent=names[id];$("hint").textContent="المس الشاشة للعب";$("actionBtn").textContent="إعادة اللعب";playing=true;resize();
 if(id==="memory")setupMemory();else if(id==="puzzle")setupPuzzle();else if(id==="pet")drawPet();else{canvas.style.display="block";tools.style.pointerEvents="none";loop(0)}
 }
 function open(id){$("home").classList.add("hidden");$("gameScreen").classList.remove("hidden");begin(id)}
@@ -24,7 +24,7 @@ function roundRect(c,x,y,w,h,r,fill){c.beginPath();c.roundRect(x,y,w,h,r);c.fill
 function loop(t){if(!playing||!current)return;const dt=Math.min((t-last)/1000||0,.04);last=t;elapsed+=dt;update(dt);draw();raf=requestAnimationFrame(loop)}
 function update(dt){
 if(current==="fruit"){spawn-=dt;if(spawn<=0){spawn=.55+Math.random()*.38;entities.push({x:W*(.12+Math.random()*.76),y:H+25,vy:-(H*.72+Math.random()*H*.36),vx:(Math.random()-.5)*100,r:19+Math.random()*10,emoji:["🍊","🍉","🍎","🍌","🍓","🍍","🍇"][Math.floor(Math.random()*7)],dead:false})}for(const e of entities){e.x+=e.vx*dt;e.y+=e.vy*dt;e.vy+=H*1.05*dt;if(e.y>H+70)e.dead=true}}
-if(current==="dash"){spawn-=dt;if(spawn<=0){spawn=.78;const isCoin=Math.random()>.42;entities.push({x:(laneX(Math.floor(Math.random()*3))),y:-35,type:isCoin?"⭐":"🪵",lane:Math.floor(Math.random()*3),dead:false})}for(const e of entities){e.y+=H*.58*dt;if(e.y>H+50)e.dead=true;const px=laneX(lane),py=H*.78;if(Math.abs(e.y-py)<28&&e.lane===lane&&!e.dead){e.dead=true;if(e.type==="⭐"){setScore(score+5)}else{endGame("انتهت الجولة");return}}}}
+if(current==="dash"){spawn-=dt;if(spawn<=0){spawn=.78;const obstacleLane=Math.floor(Math.random()*3);const isCoin=Math.random()>.42;entities.push({x:laneX(obstacleLane),y:-35,type:isCoin?"⭐":"🪵",lane:obstacleLane,dead:false})}for(const e of entities){e.y+=H*.58*dt;if(e.y>H+50)e.dead=true;const px=laneX(lane),py=H*.78;if(Math.abs(e.y-py)<28&&e.lane===lane&&!e.dead){e.dead=true;if(e.type==="⭐"){setScore(score+5)}else{endGame("انتهت الجولة");return}}}}
 if(current==="bubble"){spawn-=dt;if(spawn<=0){spawn=.24;entities.push({x:20+Math.random()*(W-40),y:H+24,r:12+Math.random()*18,vy:-(65+Math.random()*110),vx:(Math.random()-.5)*45,dead:false,hue:Math.random()*360})}for(const e of entities){e.x+=e.vx*dt;e.y+=e.vy*dt;if(e.y<-45)e.dead=true}}
 entities=entities.filter(e=>!e.dead);
 }
